@@ -30,6 +30,7 @@ Repository containing howto guides for python development and shared linting and
     - [Setup Instructions](#setup-instructions)
     - [Automatic Checks on Commit](#automatic-checks-on-commit)
     - [Manual Running of Hooks](#manual-running-of-hooks)
+- [Using 1password instead of .env files](#using-1password-instead-of-.env-files)
 - [Private GitHub dependencies in Docker builds](#private-github-dependencies-in-docker-builds)
   - [Org prerequisites](#org-prerequisites)
   - [pyproject.toml](#pyprojecttoml)
@@ -329,6 +330,44 @@ If you want to run the hooks manually at any time, you can do so with the follow
   ```bash
   pre-commit run ruff --all-files
   ```
+
+# Using 1password instead of .env files
+
+## How to set it up?
+
+* Install the [1password desktop app](https://1password.com/downloads).
+  * Log in and set up the integration with the 1password CLI in the developer settings pane:
+    `three vertical dots in top-left corner -> Settings -> Developer`
+  * Set up an environment (or ask a colleague being a given repository maintainer to share an existing one with you):
+    * `Developer (left pane) -> View environments (right pane) -> New environment (top-right corner)` and assign it a name
+    * `View environment` in the corresponding row of environments list
+    * `Add secret` and define required env vars, confirm with `Save`
+    * **`Three vertical dots (top-right corner) -> Copy environment ID` to copy the environment ID**
+    * If you want to share the environment with others, use the `Manage access` button in the environment details view.
+* Install the [1password CLI](https://www.1password.dev/cli/get-started#install)
+* Use with
+  * When running commands by hand, encapsulate it with:
+    ```
+    op --environment {environment ID} -- {command}
+    ```
+    e.g.
+    ```
+    op --environment fxmm6jnhl6tdqogf4pni5neqse -- uv run my-project-command
+    ```
+    If you want to run an interactive Python session, use
+    ```
+    op --environment {copied env id} --no-masking -- uv python
+    ```
+  * While using an AI agent, inform the agent to execute the python code using the encapsulation described aboce.
+    * This is a part of the `RULES.md` file provided by this repository - you can copy it to yours and the AI agent should automatically pick it up.
+
+## Rationale
+
+While well behaved AI agents avoid looking into `.env` files straight away, there are countless scenarios in which they may end up doing so (typically "to understand the code better" or just to be able to test-run the code).
+
+Because the content of the `.env` files can be exposed to the AI, it's not a safe place for storing secrets and we need to use other methods.
+
+IT heads decided we should use the [1password](https://1password.com/) so let's look how to set things up with it.
 
 # Private GitHub dependencies in Docker builds
 
