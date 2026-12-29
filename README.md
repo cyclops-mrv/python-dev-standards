@@ -30,7 +30,7 @@ Repository containing howto guides for python development and shared linting and
     - [Setup Instructions](#setup-instructions)
     - [Automatic Checks on Commit](#automatic-checks-on-commit)
     - [Manual Running of Hooks](#manual-running-of-hooks)
-- [Using 1password instead of .env files](#using-1password-instead-of-.env-files)
+- [Using 1password instead of .env files](#using-1password-instead-of-env-files)
 - [Private GitHub dependencies in Docker builds](#private-github-dependencies-in-docker-builds)
   - [Org prerequisites](#org-prerequisites)
   - [pyproject.toml](#pyprojecttoml)
@@ -336,7 +336,7 @@ If you want to run the hooks manually at any time, you can do so with the follow
 ## How to set it up?
 
 * Install the [1password desktop app](https://1password.com/downloads).
-  * Log in and set up the integration with the 1password CLI in the developer settings pane:
+  * Log in and enable the integration with the 1password CLI in the developer settings pane:
     `three vertical dots in top-left corner -> Settings -> Developer`
   * Set up an environment (or ask a colleague being a given repository maintainer to share an existing one with you):
     * `Developer (left pane) -> View environments (right pane) -> New environment (top-right corner)` and assign it a name
