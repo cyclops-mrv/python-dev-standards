@@ -34,7 +34,7 @@ Follow Python convention on naming private objects and assign names starting wit
 
 * Define all CLI scripts as uv.scripts in pyproject.toml
 * Do not include `if __name__ == "__main__": main()` in the files defining the CLI scripts.
-  Use uv.scripts in pyproject.toml instead.
+  Use project.scripts in pyproject.toml instead.
 * If the script keeps local copy of the data, include the optional --force-download parameter
   but avoid the --skip-download one.
 * When unpacking argparse arguments into the processing function call
