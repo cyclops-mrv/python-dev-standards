@@ -358,7 +358,7 @@ If you want to run the hooks manually at any time, you can do so with the follow
     ```
     op --environment {copied env id} --no-masking -- uv python
     ```
-  * While using an AI agent, inform the agent to execute the python code using the encapsulation described aboce.
+  * While using an AI agent, inform the agent to execute the python code using the encapsulation described above.
     * This is a part of the `RULES.md` file provided by this repository - you can copy it to yours and the AI agent should automatically pick it up.
 
 ## Rationale
