@@ -30,6 +30,8 @@ Repository containing howto guides for python development and shared linting and
     - [Setup Instructions](#setup-instructions)
     - [Automatic Checks on Commit](#automatic-checks-on-commit)
     - [Manual Running of Hooks](#manual-running-of-hooks)
+- [Using 1password for .env files](#using-1password-for-env-files)
+- [Including AGENTS.md in your repository](#including-agentsmd-in-your-repository)
 - [Private GitHub dependencies in Docker builds](#private-github-dependencies-in-docker-builds)
   - [Org prerequisites](#org-prerequisites)
   - [pyproject.toml](#pyprojecttoml)
@@ -329,6 +331,45 @@ If you want to run the hooks manually at any time, you can do so with the follow
   ```bash
   pre-commit run ruff --all-files
   ```
+
+# Using 1password for .env files
+
+## How to set it up?
+
+* Install the [1password desktop app](https://1password.com/downloads).
+  * Log in and enable the integration with the 1password CLI in the developer settings pane:
+    `three vertical dots in top-left corner -> Settings -> Developer`
+* Install the [1password CLI](https://www.1password.dev/cli/get-started#install)
+* Prepare your project's `.env` file in a way it maps the env vars to the 1passord secrets - 
+  see the `.env.sample` file in this repository 
+  and the [1password CLI documentation](https://www.1password.dev/cli/secrets-environment-variables).
+* Run your code with
+  * When running commands by hand, encapsulate it with:
+    ```
+    op run --env-file .env -- {command}
+    ```
+    e.g.
+    ```
+    op run --env-file .env -- uv run my-project-command
+    ```
+    If you want to run an interactive Python session, use
+    ```
+    op run --env-file .env --no-masking -- uv python
+    ```
+  * While using an AI agent, inform the agent to execute the python code using the encapsulation described above.
+    * This is a part of the `AGENTS.md` file provided by this repository - you can copy it to yours and the AI agent should automatically pick it up.
+
+## Rationale
+
+While well behaved AI agents avoid looking into `.env` files straight away, there are countless scenarios in which they may end up doing so (typically "to understand the code better" or just to be able to test-run the code).
+
+Because the content of the `.env` files can be exposed to the AI, it's not a safe place for storing secrets and we need to use other methods.
+
+# Including AGENTS.md in your repository
+
+The `AGENTS.md` contains tips on the coding standards to be used by the AI agents.
+
+Just copy it into your repository and extend as needed.
 
 # Private GitHub dependencies in Docker builds
 
