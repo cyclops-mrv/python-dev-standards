@@ -346,15 +346,15 @@ If you want to run the hooks manually at any time, you can do so with the follow
 * Run your code with
   * When running commands by hand, encapsulate it with:
     ```
-    op --env-file .env -- {command}
+    op run --env-file .env -- {command}
     ```
     e.g.
     ```
-    op --env-file .env -- uv run my-project-command
+    op run --env-file .env -- uv run my-project-command
     ```
     If you want to run an interactive Python session, use
     ```
-    op --env-file .env --no-masking -- uv python
+    op run --env-file .env --no-masking -- uv python
     ```
   * While using an AI agent, inform the agent to execute the python code using the encapsulation described above.
     * This is a part of the `AGENTS.md` file provided by this repository - you can copy it to yours and the AI agent should automatically pick it up.
