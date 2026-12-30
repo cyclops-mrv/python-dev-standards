@@ -1,7 +1,6 @@
 # Python code running
 
-* Encapsulate python code runs with
-  `op run --environment {TODO-provide-the-env-name} -- uv run`
+* Encapsulate python code runds depending on environment variables with `op run --env-file .env -- uv run`
 
 # Naming conventions
 

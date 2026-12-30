@@ -30,7 +30,8 @@ Repository containing howto guides for python development and shared linting and
     - [Setup Instructions](#setup-instructions)
     - [Automatic Checks on Commit](#automatic-checks-on-commit)
     - [Manual Running of Hooks](#manual-running-of-hooks)
-- [Using 1password instead of .env files](#using-1password-instead-of-env-files)
+- [Using 1password for .env files](#using-1password-for-env-files)
+- [Including AGENTS.md in your repository](Including-AGENTSmd-in-your-repository)
 - [Private GitHub dependencies in Docker builds](#private-github-dependencies-in-docker-builds)
   - [Org prerequisites](#org-prerequisites)
   - [pyproject.toml](#pyprojecttoml)
@@ -331,35 +332,32 @@ If you want to run the hooks manually at any time, you can do so with the follow
   pre-commit run ruff --all-files
   ```
 
-# Using 1password instead of .env files
+# Using 1password for .env files
 
 ## How to set it up?
 
 * Install the [1password desktop app](https://1password.com/downloads).
   * Log in and enable the integration with the 1password CLI in the developer settings pane:
     `three vertical dots in top-left corner -> Settings -> Developer`
-  * Set up an environment (or ask a colleague being a given repository maintainer to share an existing one with you):
-    * `Developer (left pane) -> View environments (right pane) -> New environment (top-right corner)` and assign it a name
-    * `View environment` in the corresponding row of environments list
-    * `Add secret` and define required env vars, confirm with `Save`
-    * **`Three vertical dots (top-right corner) -> Copy environment ID` to copy the environment ID**
-    * If you want to share the environment with others, use the `Manage access` button in the environment details view.
 * Install the [1password CLI](https://www.1password.dev/cli/get-started#install)
-* Use with
+* Prepare your project's `.env` file in a way it maps the env vars to the 1passord secrets - 
+  see the `.env.sample` file in this repository 
+  and the [1password CLI documentation](https://www.1password.dev/cli/secrets-environment-variables).
+* Run your code with
   * When running commands by hand, encapsulate it with:
     ```
-    op --environment {environment ID} -- {command}
+    op --env-file .env -- {command}
     ```
     e.g.
     ```
-    op --environment fxmm6jnhl6tdqogf4pni5neqse -- uv run my-project-command
+    op --env-file .env -- uv run my-project-command
     ```
     If you want to run an interactive Python session, use
     ```
-    op --environment {copied env id} --no-masking -- uv python
+    op --env-file .env --no-masking -- uv python
     ```
   * While using an AI agent, inform the agent to execute the python code using the encapsulation described above.
-    * This is a part of the `RULES.md` file provided by this repository - you can copy it to yours and the AI agent should automatically pick it up.
+    * This is a part of the `AGENTS.md` file provided by this repository - you can copy it to yours and the AI agent should automatically pick it up.
 
 ## Rationale
 
@@ -367,7 +365,11 @@ While well behaved AI agents avoid looking into `.env` files straight away, ther
 
 Because the content of the `.env` files can be exposed to the AI, it's not a safe place for storing secrets and we need to use other methods.
 
-IT heads decided we should use the [1password](https://1password.com/) so let's look how to set things up with it.
+# Including AGENTS.md in your repository
+
+The `AGENTS.md` contains tips on the coding standards to be used by the AI agents.
+
+Just copy it into your repository and extend as needed.
 
 # Private GitHub dependencies in Docker builds
 
