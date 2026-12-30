@@ -31,7 +31,7 @@ Repository containing howto guides for python development and shared linting and
     - [Automatic Checks on Commit](#automatic-checks-on-commit)
     - [Manual Running of Hooks](#manual-running-of-hooks)
 - [Using 1password for .env files](#using-1password-for-env-files)
-- [Including AGENTS.md in your repository](Including-AGENTSmd-in-your-repository)
+- [Including AGENTS.md in your repository](#including-AGENTSmd-in-your-repository)
 - [Private GitHub dependencies in Docker builds](#private-github-dependencies-in-docker-builds)
   - [Org prerequisites](#org-prerequisites)
   - [pyproject.toml](#pyprojecttoml)
